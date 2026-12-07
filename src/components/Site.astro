@@ -1,0 +1,332 @@
+---
+import { content, type Lang } from '../i18n/content';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const otherHref = lang === 'en' ? '/es' : '/';
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<header class="top">
+  <div class="container top__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">JV</span>
+      <span class="brand__text"><strong>Juan Víctor González</strong><span class="dim">{t.role}</span></span>
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#work" class="top__link">{t.nav.work}</a>
+      <a href="#experience" class="top__link">{t.nav.experience}</a>
+      <a href="#lab" class="top__link">{t.nav.lab}</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label={t.nav.theme}>
+        <Icon name="sun" size={18} />
+      </button>
+      <a href={otherHref} class="pill pill--solid lang" hreflang={lang === 'en' ? 'es' : 'en'} aria-label={t.nav.otherLangLabel}>{t.nav.otherLang}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero__text">
+      <span class="badge mono"><span class="badge__dot" aria-hidden="true"></span>{t.hero.badge}</span>
+      <h1 class="hero__title">{t.hero.titleA}<span class="dim">{t.hero.titleB}</span></h1>
+      <p class="hero__intro dim">{t.hero.intro}</p>
+      <div class="hero__ctas">
+        <a href="#work" class="pill pill--solid">{t.hero.ctaWork}</a>
+        <a href="#contact" class="pill pill--line">{t.hero.ctaContact}</a>
+      </div>
+    </div>
+
+    <div class="tile how" data-how>
+      <div class="how__head">
+        <span class="mono dim">{t.how.label}</span>
+        <span class="how__num" data-how-num aria-hidden="true">01</span>
+      </div>
+      <div class="how__track" aria-hidden="true">
+        {t.how.phases.map((_, i) => (
+          <span class="how__step" data-step={i}>
+            <span class="how__node"></span>
+            <span class="how__line"></span>
+          </span>
+        ))}
+        <span class="how__end"></span>
+      </div>
+      {t.how.phases.map((p, i) => (
+        <div class="how__panel" role="tabpanel" id={`how-panel-${i}`} aria-labelledby={`how-tab-${i}`} hidden={i !== 0}>
+          <p class="mono how__kicker">{t.how.phase} {pad(i)} / 04 · {p.name}</p>
+          <p class="how__text">{p.text}</p>
+        </div>
+      ))}
+      <div class="how__tabs" role="tablist" aria-label={t.how.label}>
+        {t.how.phases.map((p, i) => (
+          <button
+            class="how__tab"
+            role="tab"
+            type="button"
+            id={`how-tab-${i}`}
+            aria-controls={`how-panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={i}
+          >{p.name}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="container stats">
+    {t.stats.map((s) => (
+      <div class="tile stat">
+        <div class="stat__big">{s.big}</div>
+        <div class="dim stat__label">{s.label}</div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="container section">
+    <p class="mono section-label">{t.work.label}</p>
+    <h2 class="section-title">{t.work.titleA}<span class="dim">{t.work.titleB}</span></h2>
+    <div class="cases">
+      {t.work.cases.map((c) => (
+        <article class="tile case">
+          <div class="case__tags">
+            <span class="mono tag">{c.where}</span>
+            <span class="mono tag">{c.area}</span>
+          </div>
+          <h3 class="case__title">{c.title}</h3>
+          <p class="dim case__summary">{c.summary}</p>
+          <details class="case__more">
+            <summary class="case__btn">
+              <span class="case__open">+ {t.work.open}</span>
+              <span class="case__close">{t.work.close}</span>
+            </summary>
+            <dl class="case__body">
+              <div><dt class="mono">{t.work.challenge}</dt><dd>{c.challenge}</dd></div>
+              <div><dt class="mono">{t.work.approach}</dt><dd>{c.approach}</dd></div>
+              <div><dt class="mono">{t.work.outcome}</dt><dd>{c.outcome}</dd></div>
+            </dl>
+            <p class="mono dim case__stack">{c.stack}</p>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Experience + certifications -->
+  <section id="experience" class="container section exp">
+    <div class="tile exp__col">
+      <p class="mono section-label">{t.experience.label}</p>
+      {t.experience.jobs.map((j) => (
+        <div class="job">
+          <span class="mono dim job__when">{j.when}</span>
+          <div>
+            <div class="job__company">{j.company}</div>
+            <div class="dim job__role">{j.role}</div>
+            <p class="job__text">{j.text}</p>
+          </div>
+        </div>
+      ))}
+      <p class="dim small">{t.experience.education}</p>
+    </div>
+    <div class="tile exp__col">
+      <p class="mono section-label">{t.certs.label}</p>
+      <ul class="certs">
+        {t.certs.list.map((c) => (
+          <li><span>{c.name}</span><span class="mono dim">{c.year}</span></li>
+        ))}
+      </ul>
+      <p class="dim small">{t.certs.more}</p>
+    </div>
+  </section>
+
+  <!-- Lab -->
+  <section id="lab" class="container section">
+    <p class="mono section-label">{t.lab.label}</p>
+    <h2 class="section-title">{t.lab.titleA}<span class="dim">{t.lab.titleB}</span></h2>
+    <div class="lab">
+      {t.lab.items.map((l) => (
+        <div class:list={['tile', 'lab__item', { 'lab__item--wide': l.wide }]}>
+          <span class="lab__icon" aria-hidden="true"><Icon name={l.icon} size={24} /></span>
+          <div class="lab__title">{l.title}</div>
+          <div class="dim lab__text">{l.text}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container section">
+    <div class="tile contact">
+      <h2 class="contact__title">{t.contact.titleA}<span class="dim">{t.contact.titleB}</span></h2>
+      <div class="contact__links">
+        <a href="mailto:jvgm.dev@gmail.com" class="pill pill--solid">jvgm.dev@gmail.com</a>
+        <div class="contact__row">
+          <a href="https://www.linkedin.com/in/juanvdev" class="pill pill--line" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/jvgmdev" class="pill pill--line" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container foot dim">
+  <span>© 2026 Juan Víctor González</span>
+  <span>{t.footer.built} · <a href="https://github.com/jvgmdev/jvgmdev.github.io" rel="noopener">{t.footer.source}</a></span>
+</footer>
+
+<script>
+  // Theme toggle (dark by default, choice remembered)
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+
+  // "How I work" tabs, with arrow-key support
+  const how = document.querySelector<HTMLElement>('[data-how]');
+  if (how) {
+    const tabs = [...how.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...how.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const steps = [...how.querySelectorAll<HTMLElement>('[data-step]')];
+    const num = how.querySelector<HTMLElement>('[data-how-num]');
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      panels.forEach((p, k) => (p.hidden = k !== i));
+      steps.forEach((s, k) => {
+        s.classList.toggle('is-done', k < i);
+        s.classList.toggle('is-current', k === i);
+      });
+      if (num) num.textContent = String(i + 1).padStart(2, '0');
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0);
+  }
+</script>
+
+<style>
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .top__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand__mark { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .brand__text { display: flex; flex-direction: column; line-height: 1.2; font-size: 16px; }
+  .brand__text .dim { font-size: 13px; }
+  .top__nav { display: flex; align-items: center; gap: 6px; }
+  .top__link { padding: 12px 14px; text-decoration: none; color: var(--dim); font-size: 15px; }
+  .top__link:hover { color: var(--ink); }
+  .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; }
+  .icon-btn:hover { background: var(--panel); }
+  .lang { min-height: 44px; padding: 0 18px; font-size: 14px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; padding-top: 56px; padding-bottom: 24px; }
+  .hero__text { display: flex; flex-direction: column; gap: 24px; justify-content: center; }
+  .badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--panel); color: var(--dim); }
+  .badge__dot { width: 7px; height: 7px; border-radius: 99px; background: var(--accent); }
+  .hero__title { font-size: clamp(40px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700; }
+  .hero__intro { max-width: 520px; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* How I work */
+  .how { padding: 24px; display: flex; flex-direction: column; gap: 20px; min-height: 420px; }
+  .how__head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .how__num { font-family: var(--mono); font-size: 64px; line-height: 0.9; font-weight: 500; color: var(--faint); }
+  .how__track { flex-grow: 1; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, var(--glow) 0%, transparent 62%); min-height: 140px; }
+  .how__step { display: flex; align-items: center; }
+  .how__node { width: 18px; height: 18px; border-radius: 99px; border: 2px solid var(--faint); transition: all 0.3s var(--ease); }
+  .how__line { width: clamp(24px, 5vw, 52px); height: 2px; background: var(--faint); transition: background 0.3s var(--ease); }
+  .how__end { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--faint); }
+  .how__step.is-done .how__node { border-color: var(--accent); }
+  .how__step.is-done .how__line { background: var(--accent); }
+  .how__step.is-current .how__node { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px var(--glow); }
+  .how__kicker { color: var(--accent); margin-bottom: 6px; }
+  .how__text { font-size: 19px; font-weight: 600; line-height: 1.35; min-height: 3.9em; }
+  .how__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); }
+  .how__tab { min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--dim); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+  .how__tab[aria-selected='true'] { background: var(--ink); color: var(--bg); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-top: 12px; padding-bottom: 72px; }
+  .stat { padding: 22px; }
+  .stat__big { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat__label { font-size: 15px; margin-top: 6px; }
+
+  /* Work */
+  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .case { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .case__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); }
+  .case__title { font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
+  .case__summary { font-size: 15px; }
+  .case__btn { list-style: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .case__btn::-webkit-details-marker { display: none; }
+  .case__btn:hover { background: var(--bg); }
+  .case__close, .case__more[open] .case__open { display: none; }
+  .case__more[open] .case__close { display: inline; }
+  .case__more[open] .case__btn { margin-bottom: 14px; }
+  .case__body { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+  .case__body dt { font-size: 11px; color: var(--accent); }
+  .case__body dd { margin-top: 2px; }
+  .case__stack { font-size: 11px; margin-top: 12px; }
+
+  /* Experience */
+  .exp { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+  .exp__col { padding: 28px; }
+  .exp .section-label { margin-bottom: 20px; }
+  .job { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .job__when { padding-top: 4px; }
+  .job__company { font-weight: 700; font-size: 19px; }
+  .job__role { font-size: 15px; margin-bottom: 6px; }
+  .job__text { font-size: 15px; }
+  .small { font-size: 14px; margin-top: 16px; }
+  .certs { list-style: none; }
+  .certs li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+
+  /* Lab */
+  .lab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .lab__item { padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; }
+  .lab__item--wide { grid-column: span 2; }
+  .lab__icon { width: 48px; height: 48px; border-radius: 14px; background: var(--bg); color: var(--accent); display: grid; place-items: center; margin-bottom: auto; }
+  .lab__title { font-weight: 700; font-size: 19px; margin-top: 24px; }
+  .lab__text { font-size: 15px; }
+
+  /* Contact */
+  .contact { padding: 40px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; background-image: radial-gradient(circle at 100% 0%, var(--glow) 0%, transparent 55%); }
+  .contact__title { font-size: clamp(32px, 4.4vw, 44px); letter-spacing: -0.035em; line-height: 1.08; }
+  .contact__links { display: flex; flex-direction: column; gap: 10px; }
+  .contact__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 4px; padding-bottom: 36px; font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero, .exp, .contact { grid-template-columns: minmax(0, 1fr); }
+    .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .top__link, .brand__text .dim { display: none; }
+    .cases, .lab { grid-template-columns: minmax(0, 1fr); }
+    .lab__item--wide { grid-column: auto; }
+    .job { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .contact { padding: 28px; }
+    .how__tab { font-size: 13px; }
+  }
+</style>
